@@ -179,6 +179,18 @@ function resetList() {
 }
 
 displayPlayers();
+
+  function resetList() {
+  const code = document.getElementById("resetCode").value;
+
+  if (code !== "FLAMES") {
+    document.getElementById("resetMessage").textContent = "Incorrect reset code!";
+    return;
+  }
+
+  localStorage.removeItem("players");
+  location.reload();
+  }
 </script>
 </body>
 </html>
