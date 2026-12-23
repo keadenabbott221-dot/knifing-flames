@@ -163,20 +163,7 @@ function addOwner() {
     "ilovebloxburg_5113";
 }
 
-function resetList() {
-  if (document.getElementById("resetCode").value !== "flames") {
-    document.getElementById("resetMessage").textContent =
-      "Incorrect reset code!";
-    return;
-  }
 
-  if (!confirm("Are you sure you want to clear the signup list?")) return;
-
-  localStorage.removeItem(KEY);
-  document.getElementById("resetMessage").textContent =
-    "List cleared!";
-  displayPlayers();
-}
 
 displayPlayers();
 
