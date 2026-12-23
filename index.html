@@ -1,0 +1,184 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNIFING FLAMES</title>
+<style>
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  color: #ff571c;
+  text-shadow: 0 0 20px orange;
+  font-size: 35px;
+}
+.box {
+  background: #181818;
+  border: 1px solid #ff571c;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 430px;
+}
+input {
+  display: block;
+  width: 90%;
+  padding: 13px;
+  margin: 12px auto;
+  background: #090909;
+  border: 1px solid #ff571c;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+}
+button {
+  background: linear-gradient(90deg,#ff4015,#ff9b20);
+  color: black;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 7px;
+}
+button:hover { filter: brightness(1.2); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,th {
+  border-bottom: 1px solid #63301c;
+  padding: 9px 3px;
+  overflow-wrap: anywhere;
+}
+th { color: orange; }
+.owner { color: orange; }
+</style>
+</head>
+<body>
+
+<h1>🔥 KNIFING FLAMES 🔥</h1>
+<h2>BATTLE SIGN UP</h2>
+<p>Enter the arena. Claim your spot.</p>
+
+<div class="box">
+<h2>PLAYER SIGN UP</h2>
+
+<input id="username" placeholder="Roblox Username">
+<input id="level" type="number" placeholder="Rivals Level">
+<input id="code" placeholder="Secret Code">
+
+<button onclick="signup()">🔥 SIGN UP</button>
+<p id="message"></p>
+</div>
+
+<div class="box">
+<h2>PLAYER SIGNUP LIST</h2>
+<p id="count">0 PLAYERS</p>
+<div id="players"></div>
+</div>
+
+<div class="box">
+<h2 class="owner">🔥 WEBSITE OWNER 🔥</h2>
+<button onclick="addOwner()">ADD THE OWNER</button>
+<p id="owner"></p>
+</div>
+
+<div class="box">
+<h2>OWNER CONTROLS</h2>
+<input id="resetCode" placeholder="Owner reset code">
+<button onclick="resetList()">RESET SIGNUP LIST</button>
+<p id="resetMessage"></p>
+</div>
+
+<script>
+const KEY = "knifingFlamesPlayers";
+
+function getPlayers() {
+  return JSON.parse(localStorage.getItem(KEY) || "[]");
+}
+
+function signup() {
+  let username = document.getElementById("username").value.trim();
+  let level = document.getElementById("level").value;
+  let code = document.getElementById("code").value.trim();
+  let message = document.getElementById("message");
+
+  if (!username || !level || !code) {
+    message.textContent = "Fill in all three boxes!";
+    return;
+  }
+
+  if (code !== "fire" || Number(level) < 1) {
+    message.textContent = "Incorrect code or level!";
+    return;
+  }
+
+  let players = getPlayers();
+
+  if (players.some(p => p.username.toLowerCase() === username.toLowerCase())) {
+    message.textContent = "You already signed up!";
+    return;
+  }
+
+  players.push({username, level});
+  localStorage.setItem(KEY, JSON.stringify(players));
+
+  message.textContent = "🔥 YOU ARE SIGNED UP!";
+  document.getElementById("username").value = "";
+  document.getElementById("level").value = "";
+  document.getElementById("code").value = "";
+
+  displayPlayers();
+}
+
+function displayPlayers() {
+  let players = getPlayers();
+
+  document.getElementById("count").textContent =
+    players.length + " PLAYERS";
+
+  let html = "<table><tr><th>#</th><th>Username</th><th>Level</th></tr>";
+
+  players.forEach((p, i) => {
+    html += `<tr><td>${i+1}</td><td></td><td>${p.level}</td></tr>`;
+  });
+
+  html += "</table>";
+  document.getElementById("players").innerHTML = html;
+
+  document.querySelectorAll("#players td:nth-child(2)").forEach((cell, i) => {
+    cell.textContent = players[i].username;
+  });
+}
+
+function addOwner() {
+  document.getElementById("owner").textContent =
+    "ilovebloxburg_5113";
+}
+
+function resetList() {
+  if (document.getElementById("resetCode").value !== "flames") {
+    document.getElementById("resetMessage").textContent =
+      "Incorrect reset code!";
+    return;
+  }
+
+  if (!confirm("Are you sure you want to clear the signup list?")) return;
+
+  localStorage.removeItem(KEY);
+  document.getElementById("resetMessage").textContent =
+    "List cleared!";
+  displayPlayers();
+}
+
+displayPlayers();
+</script>
+</body>
+</html>
